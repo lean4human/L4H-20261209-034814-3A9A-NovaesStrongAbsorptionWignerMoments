@@ -24,6 +24,30 @@
           "value": "这一展开式确定了强吸收下各阶维格纳时延原点矩的前三项系数，并给出矩阶数 n ≥ 2 时第三项中的有限通道贡献。"
         }
       },
+      "review": {
+        "boundary_cases": "The case M = 1 has empty Vandermonde factors and third coefficient n². For n = 1 the coefficient is 1, as in Eq. (9). For n = 2 it is 3 + M⁻², as in Eq. (53). For M > 1 at n = 2 this differs from the third coefficient 4 in Eq. (54).",
+        "correspondence": {
+          "conclusion": "The nth raw moment of the Wigner delay tends to zero with the three coefficients 1, −n, and n[(n+1)M²+(n−1)]/(2M²) at powers γ⁻ⁿ, γ⁻ⁿ⁻¹, and γ⁻ⁿ⁻², with error O(γ⁻ⁿ⁻³).",
+          "correspondence": "The sum of reciprocal rates divided by the channel count forms the scalar delay. Lean takes the nth power before integrating over the normalized law. An eventual absolute bound with a positive threshold expresses the big-O remainder at +∞.",
+          "definitions": "Novaes Eqs. (2)–(3), (13)–(17), and §2 give Q, γ, trace powers and the dwell-time unit. Grabsch Eqs. (3)–(4) at β = 2 have N auxiliary variables and Vandermonde squares in both groups. Set N = M and Γᵢ = γ + xᵢ. The shift preserves Lebesgue measure and the Vandermonde, and its constant exponential factor cancels in normalization. https://arxiv.org/pdf/1909.01002v2#page=5",
+          "hypotheses": "Perfect coupling, spatially uniform absorption and unitary class β = 2. Both the number M of channels and the moment order n are positive integers. The asymptotic constants are chosen for each fixed M and n.",
+          "reviewer": "site-review-NsjXqa6aqX0DiKgK5srh07RaGLF_6HLCjDZOyctyHkc",
+          "scope": "Equation (55) treats the scalar Wigner delay raw moment. Equation (54) treats the normalized trace of a matrix power, and Eq. (58) treats signed cumulants. Equation (32) takes a large-channel limit, and Eqs. (40) and (41) concern weak absorption.",
+          "source_statement": "Marcel Novaes, arXiv:2305.18235v1, §5, printed and PDF p. 7, Eq. (55) through “for every positive integer n”. https://arxiv.org/pdf/2305.18235v1#page=7"
+        },
+        "dependencies": "Novaes v1 Eq. (55), Grabsch v2 Eqs. (3)–(4), and the pinned TrureTuring claim55 and result.2. The frozen topic uses Lean v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "M and n range over positive naturals. γ ranges over the reals above a positive threshold. x and y are length-M real vectors, with x ≥ 0 and 0 ≤ y ≤ γ coordinatewise.",
+        "evidence": {
+          "audit_sha256": "c69246aa3ba85a467dbfcccf3229a329b2a98a90b1abf305959448bc3061598f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d60dd19e28fcdf920696a7fedc92280e49f424449bbf9b4266691cf356485b23"
+        },
+        "nonvacuity": "For each M ≥ 1 and γ > 0, distinct positive x coordinates and distinct y coordinates in (0, γ) give a nonempty region of positive weight. The exponential times polynomial is integrable on the domain. The matched Lean law has total mass one by Foundations.law_isProbability, and 0 < qᵢ ≤ 1/γ on its support.",
+        "preparer": "site-publication-ec9613072b796e5271a7ec9dd9f889259e0d561d",
+        "reviewer": "site-review-NsjXqa6aqX0DiKgK5srh07RaGLF_6HLCjDZOyctyHkc",
+        "source_sha256": "4cf5dd0057d526d5f39a822bc4fa75dd4d68a953bce4eeb52d35054e8dc62877",
+        "target_digest": "d5486f3cea8bbcff900555684a71f21289ea6b99b84dd32316c8ba39f3dcf223"
+      },
       "source": {
         "authors": [
           "Marcel Novaes"
@@ -34,7 +58,7 @@
         "revision": "ec9613072b796e5271a7ec9dd9f889259e0d561d",
         "sha256": "4cf5dd0057d526d5f39a822bc4fa75dd4d68a953bce4eeb52d35054e8dc62877"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d5486f3cea8bbcff900555684a71f21289ea6b99b84dd32316c8ba39f3dcf223"
     }
   }
