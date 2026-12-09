@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of positive integers $M,n$, prove or disprove the expansion",
+      "id": "parameter-range",
+      "lean_fragment": "∀ M : ℕ, 1 ≤ M → ∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Their density with respect to Lebesgue measure is proportional to",
+      "id": "joint-density",
+      "lean_fragment": "if (∀ i, 0 ≤ p.1 i) ∧ (∀ j, 0 ≤ p.2 j ∧ p.2 j ≤ γ) then\n    Real.exp (-(M : ℝ) * (∑ i, p.1 i + ∑ j, p.2 j)) *\n      (∏ i, ∏ j, if i < j then (p.1 i - p.1 j) ^ 2 * (p.2 i - p.2 j) ^ 2 else 1) *\n      ∏ i, ∏ j, (γ + p.1 i - p.2 j)\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The density is zero outside the stated domain and is normalized to total mass one.",
+      "id": "law-normalization",
+      "lean_fragment": "let μ := volume.withDensity (fun p => ENNReal.ofReal (novaesTraceWeight M γ p))\n  (μ Set.univ)⁻¹ • μ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The left-hand side is $\\mathbb{E}_\\gamma[\\tau_W^n]$ with $\\tau_W=\\operatorname{Tr}Q/M$.",
+      "id": "wigner-observable",
+      "lean_fragment": "∫ p, novaesWignerDelay M γ p ^ n ∂(novaesTraceLaw M γ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "=\\frac{1}{\\gamma^n}-\\frac{n}{\\gamma^{n+1}}\n+\\frac{n\\bigl[(n+1)M^2+(n-1)\\bigr]}{2M^2\\gamma^{n+2}}\n+O(\\gamma^{-n-3}).",
+      "id": "asymptotic-expansion",
+      "lean_fragment": "(1 / γ ^ n - n / γ ^ (n + 1) +\n          n * ((n + 1) * (M : ℝ) ^ 2 + (n - 1)) / (2 * (M : ℝ) ^ 2 * γ ^ (n + 2)))| ≤\n        C / γ ^ (n + 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ec9613072b796e5271a7ec9dd9f889259e0d561d",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the first three coefficients of the raw moment of every positive order under the finite-channel unitary law, with a remainder bound for each channel count and moment order.",
+      "credit": "Marcel Novaes posed Eq. (55) and gave its first- and second-moment checks in Eqs. (9) and (53). Aurélien Grabsch derived the finite-channel model law. TrureTuring proved the full expansion under that law, in StrongAbsorptionMoments.result.2. https://github.com/the-omega-institute/trureturing/blob/150fa8326d7ceb83d193426db10090878718f520/D5/S3/Quantum/Transport/StrongAbsorptionMoments.lean#L953",
+      "motivation": "In the strong-absorption regime, Novaes gives all-order conjectures for two different moments of the absorbing delay matrix. Equation (55) concerns fluctuations of the scalar Wigner time delay at a fixed number of open channels.",
+      "statement": "Let $Q(\\gamma)$ be the absorbing time-delay matrix for a perfectly coupled chaotic cavity with $M$ channels and broken time-reversal symmetry, in dwell-time units. Write $\\gamma=\\tau_d/\\tau_a$ for the absorption strength. For every pair of positive integers $M,n$, prove or disprove the expansion as $\\gamma\\to+\\infty$.\n\n$$\nM^{-n}\\,\\mathbb{E}_\\gamma[(\\operatorname{Tr}Q(\\gamma))^n]\n=\\frac{1}{\\gamma^n}-\\frac{n}{\\gamma^{n+1}}\n+\\frac{n\\bigl[(n+1)M^2+(n-1)\\bigr]}{2M^2\\gamma^{n+2}}\n+O(\\gamma^{-n-3}).\n$$\n\nThe left-hand side is $\\mathbb{E}_\\gamma[\\tau_W^n]$ with $\\tau_W=\\operatorname{Tr}Q/M$. Equation (54) concerns the separate observable $M^{-1}\\mathbb{E}_\\gamma[\\operatorname{Tr}(Q^n)]$.",
+      "title": "Novaes’s strong-absorption Wigner time-delay moments (Eq. 55)"
+    },
+    "zh": {
+      "contribution": "命题确定有限通道酉类分布下每个正整数阶原点矩的前三项系数，并对每组通道数和矩阶给出余项界。",
+      "credit": "Marcel Novaes 提出式 (55)，并在式 (9) 和 (53) 给出一阶、二阶检验。Aurélien Grabsch 推导有限通道概率律。TrureTuring 的 StrongAbsorptionMoments.result.2 证明了该概率律下的完整展开。 https://github.com/the-omega-institute/trureturing/blob/150fa8326d7ceb83d193426db10090878718f520/D5/S3/Quantum/Transport/StrongAbsorptionMoments.lean#L953",
+      "motivation": "Novaes 在强吸收条件下分别对两种时延矩提出全阶猜想。式 (55) 描述固定开放通道数时标量维格纳时延的波动。",
+      "statement": "考虑具有 $M$ 个理想耦合散射通道、时间反演对称性破缺的混沌腔。以平均驻留时间为单位，记吸收时延矩阵为 $Q(\\gamma)$，吸收强度为 $\\gamma=\\tau_d/\\tau_a$。对任意正整数 $M,n$，证明或否证当 $\\gamma\\to+\\infty$ 时的下列展开式。\n\n$$\nM^{-n}\\,\\mathbb{E}_\\gamma[(\\operatorname{Tr}Q(\\gamma))^n]\n=\\frac{1}{\\gamma^n}-\\frac{n}{\\gamma^{n+1}}\n+\\frac{n\\bigl[(n+1)M^2+(n-1)\\bigr]}{2M^2\\gamma^{n+2}}\n+O(\\gamma^{-n-3}).\n$$\n\n左端是维格纳时延 $\\tau_W=\\operatorname{Tr}Q/M$ 的矩 $\\mathbb{E}_\\gamma[\\tau_W^n]$。式 (54) 讨论另一观测量，即矩阵幂的迹的归一化期望 $M^{-1}\\mathbb{E}_\\gamma[\\operatorname{Tr}(Q^n)]$。",
+      "title": "Novaes 强吸收下的维格纳时延矩猜想（式 55）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-034814-3A9A-NovaesStrongAbsorptionWignerMoments",
+  "review_scope": {
+    "boundary_cases": "The case M = 1 has empty Vandermonde factors and third coefficient n². For n = 1 the coefficient is 1, as in Eq. (9). For n = 2 it is 3 + M⁻², as in Eq. (53). For M > 1 at n = 2 this differs from the third coefficient 4 in Eq. (54).",
+    "correspondence": {
+      "conclusion": "The nth raw moment of the Wigner delay tends to zero with the three coefficients 1, −n, and n[(n+1)M²+(n−1)]/(2M²) at powers γ⁻ⁿ, γ⁻ⁿ⁻¹, and γ⁻ⁿ⁻², with error O(γ⁻ⁿ⁻³).",
+      "correspondence": "The sum of reciprocal rates divided by the channel count forms the scalar delay. Lean takes the nth power before integrating over the normalized law. An eventual absolute bound with a positive threshold expresses the big-O remainder at +∞.",
+      "definitions": "Novaes Eqs. (2)–(3), (13)–(17), and §2 give Q, γ, trace powers and the dwell-time unit. Grabsch Eqs. (3)–(4) at β = 2 have N auxiliary variables and Vandermonde squares in both groups. Set N = M and Γᵢ = γ + xᵢ. The shift preserves Lebesgue measure and the Vandermonde, and its constant exponential factor cancels in normalization. https://arxiv.org/pdf/1909.01002v2#page=5",
+      "hypotheses": "Perfect coupling, spatially uniform absorption and unitary class β = 2. Both the number M of channels and the moment order n are positive integers. The asymptotic constants are chosen for each fixed M and n.",
+      "reviewer": "site-review-NsjXqa6aqX0DiKgK5srh07RaGLF_6HLCjDZOyctyHkc",
+      "scope": "Equation (55) treats the scalar Wigner delay raw moment. Equation (54) treats the normalized trace of a matrix power, and Eq. (58) treats signed cumulants. Equation (32) takes a large-channel limit, and Eqs. (40) and (41) concern weak absorption.",
+      "source_statement": "Marcel Novaes, arXiv:2305.18235v1, §5, printed and PDF p. 7, Eq. (55) through “for every positive integer n”. https://arxiv.org/pdf/2305.18235v1#page=7"
+    },
+    "dependencies": "Novaes v1 Eq. (55), Grabsch v2 Eqs. (3)–(4), and the pinned TrureTuring claim55 and result.2. The frozen topic uses Lean v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "M and n range over positive naturals. γ ranges over the reals above a positive threshold. x and y are length-M real vectors, with x ≥ 0 and 0 ≤ y ≤ γ coordinatewise.",
+    "nonvacuity": "For each M ≥ 1 and γ > 0, distinct positive x coordinates and distinct y coordinates in (0, γ) give a nonempty region of positive weight. The exponential times polynomial is integrable on the domain. The matched Lean law has total mass one by Foundations.law_isProbability, and 0 < qᵢ ≤ 1/γ on its support.",
+    "preparer": "site-publication-ec9613072b796e5271a7ec9dd9f889259e0d561d",
+    "reviewer": "site-review-NsjXqa6aqX0DiKgK5srh07RaGLF_6HLCjDZOyctyHkc",
+    "source_sha256": "4cf5dd0057d526d5f39a822bc4fa75dd4d68a953bce4eeb52d35054e8dc62877",
+    "target_digest": "d5486f3cea8bbcff900555684a71f21289ea6b99b84dd32316c8ba39f3dcf223"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marcel Novaes"
+    ],
+    "locator": "arXiv:2305.18235v1, §5, printed and PDF p. 7, Eq. (55), ending “for every positive integer n”.",
+    "path": "README.md",
+    "prior_credit": "Marcel Novaes posed Eq. (55) and supplied the first- and second-moment checks in Eqs. (9) and (53). Aurélien Grabsch supplied the finite-channel model law. The TrureTuring team proved Eq. (55) in this law for all positive M and n at the cited revision.",
+    "revision": "ec9613072b796e5271a7ec9dd9f889259e0d561d",
+    "sha256": "4cf5dd0057d526d5f39a822bc4fa75dd4d68a953bce4eeb52d35054e8dc62877"
+  },
+  "source_digest": "4cf5dd0057d526d5f39a822bc4fa75dd4d68a953bce4eeb52d35054e8dc62877",
+  "sources": {
+    "README.md": {
+      "sha256": "4cf5dd0057d526d5f39a822bc4fa75dd4d68a953bce4eeb52d35054e8dc62877"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.MeasureTheory.Constructions.Pi\nimport Mathlib.MeasureTheory.Measure.WithDensity\nimport Mathlib.MeasureTheory.Measure.Lebesgue.Basic\nimport Mathlib.MeasureTheory.Integral.Bochner.Basic\nimport Mathlib.Analysis.SpecialFunctions.Exp\n\nopen MeasureTheory\nopen scoped BigOperators\n\n/-- The finite-channel unitary density in shifted inverse-delay coordinates, up to normalization. -/\nnoncomputable def novaesTraceWeight (M : ℕ) (γ : ℝ)\n    (p : (Fin M → ℝ) × (Fin M → ℝ)) : ℝ :=\n  if (∀ i, 0 ≤ p.1 i) ∧ (∀ j, 0 ≤ p.2 j ∧ p.2 j ≤ γ) then\n    Real.exp (-(M : ℝ) * (∑ i, p.1 i + ∑ j, p.2 j)) *\n      (∏ i, ∏ j, if i < j then (p.1 i - p.1 j) ^ 2 * (p.2 i - p.2 j) ^ 2 else 1) *\n      ∏ i, ∏ j, (γ + p.1 i - p.2 j)\n  else 0\n\n/-- Normalize the joint density with respect to Lebesgue measure. -/\nnoncomputable def novaesTraceLaw (M : ℕ) (γ : ℝ) :\n    Measure ((Fin M → ℝ) × (Fin M → ℝ)) :=\n  let μ := volume.withDensity (fun p => ENNReal.ofReal (novaesTraceWeight M γ p))\n  (μ Set.univ)⁻¹ • μ\n\n/-- The Wigner time delay is the arithmetic mean of the proper delay times. -/\nnoncomputable def novaesWignerDelay (M : ℕ) (γ : ℝ)\n    (p : (Fin M → ℝ) × (Fin M → ℝ)) : ℝ :=\n  (M : ℝ)⁻¹ * ∑ i, 1 / (γ + p.1 i)\n\n/-- Novaes, arXiv:2305.18235v1, Eq. (55), for the scalar moments of Wigner time delay. -/\ndef wishpool_target_prop : Prop :=\n  ∀ M : ℕ, 1 ≤ M → ∀ n : ℕ, 1 ≤ n →\n    ∃ C γ₀ : ℝ, 0 < γ₀ ∧ ∀ γ : ℝ, γ₀ ≤ γ →\n      |(∫ p, novaesWignerDelay M γ p ^ n ∂(novaesTraceLaw M γ)) -\n        (1 / γ ^ n - n / γ ^ (n + 1) +\n          n * ((n + 1) * (M : ℝ) ^ 2 + (n - 1)) / (2 * (M : ℝ) ^ 2 * γ ^ (n + 2)))| ≤\n        C / γ ^ (n + 3)\n",
+    "state": "preparing",
+    "target_digest": "d5486f3cea8bbcff900555684a71f21289ea6b99b84dd32316c8ba39f3dcf223"
+  },
+  "target_id": "proposition"
+}
