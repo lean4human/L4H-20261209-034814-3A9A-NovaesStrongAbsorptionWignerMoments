@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "M = 1 and n = 1 both satisfy the hypotheses.",
+      "clause": "parameter-range",
+      "conclusion": "The same expansion is asserted at every pair of positive integers.",
+      "definitions": "M is the number of open channels and n is the order of the raw moment.",
+      "dependencies": "Novaes arXiv v1, §5, Eq. (55) and the sentence ending in “for every positive integer n”.",
+      "hypotheses": "The model is the finite-channel unitary class with uniform absorption and perfect coupling.",
+      "nonvacuity": "The target has a normalized probability law at every positive M and γ.",
+      "quantifiers": "M and n are independently universal positive integers.",
+      "scope_and_credit": "Marcel Novaes is the sole author and 2023 proposer of the fixed expansion. https://arxiv.org/pdf/2305.18235v1#page=7",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factor for pairs with i ≥ j is 1. At M = 1 both Vandermonde squares are 1.",
+      "clause": "joint-density",
+      "conclusion": "The exponent, squared Vandermondes, cross product and domain reproduce the unnormalized joint law.",
+      "definitions": "The first component stores shifted inverse rates and the second stores the auxiliary coordinates.",
+      "dependencies": "Grabsch Eqs. (3)–(4) at β = 2 have N auxiliary variables and Vandermonde squares in both groups. Set N = M and Γᵢ = γ + xᵢ. The shift preserves Lebesgue measure and the Vandermonde, and its constant exponential factor cancels in normalization.",
+      "hypotheses": "The cutoffs and positivity are coordinatewise. A change at Γᵢ = γ affects a null set.",
+      "nonvacuity": "For each M ≥ 1 and γ > 0, distinct positive x coordinates and distinct y coordinates in (0, γ) give a nonempty region of positive weight. The exponential times polynomial is integrable on the domain. The matched Lean law has total mass one by Foundations.law_isProbability, and 0 < qᵢ ≤ 1/γ on its support.",
+      "quantifiers": "For each M and γ the integration variables are a pair of M-tuples.",
+      "scope_and_credit": "Grabsch supplied the unitary probability law. The shift Γᵢ = γ + xᵢ yields the displayed weight. https://arxiv.org/pdf/1909.01002v2#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold ensures γ > 0 even when γ = γ₀.",
+      "clause": "law-normalization",
+      "conclusion": "Integrating against novaesTraceLaw gives the normalized expectation.",
+      "definitions": "The product Lebesgue measure is weighted by the nonnegative density and scaled by the inverse of its total mass.",
+      "dependencies": "StrongAbsorption.Foundations.law_isProbability at 150fa8326d7ceb83d193426db10090878718f520 applies by definitional equality.",
+      "hypotheses": "M ≥ 1 and γ > 0 ensure finite, positive total mass.",
+      "nonvacuity": "For each M ≥ 1 and γ > 0, distinct positive x coordinates and distinct y coordinates in (0, γ) give a nonempty region of positive weight. The exponential times polynomial is integrable on the domain. The matched Lean law has total mass one by Foundations.law_isProbability, and 0 < qᵢ ≤ 1/γ on its support.",
+      "quantifiers": "The definition is used at each γ above the positive remainder threshold.",
+      "scope_and_credit": "The normalization is that of Grabsch's unitary law specialized to the dwell-time model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case M = 1 has empty Vandermonde factors and third coefficient n². For n = 1 the coefficient is 1, as in Eq. (9). For n = 2 it is 3 + M⁻², as in Eq. (53). For M > 1 at n = 2 this differs from the third coefficient 4 in Eq. (54).",
+      "clause": "wigner-observable",
+      "conclusion": "The power precedes expectation and follows the trace and its M⁻¹ scaling, giving M⁻ⁿ E[(Tr Q)ⁿ].",
+      "definitions": "novaesWignerDelay is M⁻¹ times the sum of (γ + xᵢ)⁻¹. In Grabsch's Heisenberg-time units, Γ = (NQ)⁻¹ and τ_d = τ_H/N, so NQ is the matrix in Novaes's dwell-time units.",
+      "dependencies": "Novaes Eqs. (2)–(3), (13)–(17), §2 and Eq. (55). Grabsch v2 §1 and Eqs. (3)–(4).",
+      "hypotheses": "The absorption parameter γ is the same ratio τ_d/τ_a in both references.",
+      "nonvacuity": "On the support the reciprocal rates and their arithmetic mean are positive and bounded by γ⁻¹.",
+      "quantifiers": "For each point of the law and each n the power is taken on the scalar average.",
+      "scope_and_credit": "The observable is Novaes's Wigner time delay. For n = 2 and M > 1, the trace-of-matrix-power coefficient of Eq. (54) differs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case M = 1 has empty Vandermonde factors and third coefficient n². For n = 1 the coefficient is 1, as in Eq. (9). For n = 2 it is 3 + M⁻², as in Eq. (53). For M > 1 at n = 2 this differs from the third coefficient 4 in Eq. (54).",
+      "clause": "asymptotic-expansion",
+      "conclusion": "The three signed terms and error exponent agree with Eq. (55). Since the error is nonnegative and γ is positive, any witness C is nonnegative.",
+      "definitions": "The absolute value encloses the discrepancy between the raw moment and the three-term expansion. The coefficients use real arithmetic.",
+      "dependencies": "The pinned proof combines the first two asymptotic rescaled moments with a finite binomial expansion and controls the higher terms. https://github.com/the-omega-institute/trureturing/blob/150fa8326d7ceb83d193426db10090878718f520/D5/S3/Quantum/Transport/StrongAbsorptionMoments.lean#L953",
+      "hypotheses": "M is positive and the positive threshold keeps both M and γ out of the zero denominators.",
+      "nonvacuity": "For each M ≥ 1 and γ > 0, distinct positive x coordinates and distinct y coordinates in (0, γ) give a nonempty region of positive weight. The exponential times polynomial is integrable on the domain. The matched Lean law has total mass one by Foundations.law_isProbability, and 0 < qᵢ ≤ 1/γ on its support.",
+      "quantifiers": "For each M, n the constants C and γ₀ are existential and the inequality holds at all γ ≥ γ₀.",
+      "scope_and_credit": "Novaes supplied the conjectured coefficients. TrureTuring proved them for every positive M and n under the normalized law.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d60dd19e28fcdf920696a7fedc92280e49f424449bbf9b4266691cf356485b23",
+  "repository": "lean4human/L4H-20261209-034814-3A9A-NovaesStrongAbsorptionWignerMoments",
+  "reviewer_operation": "site-review-NsjXqa6aqX0DiKgK5srh07RaGLF_6HLCjDZOyctyHkc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen title, both localized texts and the Lean target preserve Novaes's 2023 conjecture at arXiv v1 §5, p. 7, Eq. (55). The original Wigner observable, all positive M and n, the three coefficients, and the order of the remainder are retained. Grabsch's exact finite-channel joint law gives the specified average after the dwell-unit conversion and translation of inverse rates. The original has checks at n = 1 and 2. The separate all-order TrureTuring proof covers the whole frozen target by definitionally equal specialization to result.2.",
+  "source_digest": "4cf5dd0057d526d5f39a822bc4fa75dd4d68a953bce4eeb52d35054e8dc62877",
+  "target_id": "proposition"
+}
