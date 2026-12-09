@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-034814-3A9A-NovaesStrongAbsorptionWignerMoments",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $Q(\\gamma)$ be the absorbing time-delay matrix for a perfectly coupled chaotic cavity with $M$ channels and broken time-reversal symmetry, in dwell-time units. Write $\\gamma=\\tau_d/\\tau_a$ for the absorption strength. For every pair of positive integers $M,n$, prove or disprove the expansion as $\\gamma\\to+\\infty$.\n\n$$\nM^{-n}\\,\\mathbb{E}_\\gamma[(\\operatorname{Tr}Q(\\gamma))^n]\n=\\frac{1}{\\gamma^n}-\\frac{n}{\\gamma^{n+1}}\n+\\frac{n\\bigl[(n+1)M^2+(n-1)\\bigr]}{2M^2\\gamma^{n+2}}\n+O(\\gamma^{-n-3}).\n$$\n\nThe left-hand side is $\\mathbb{E}_\\gamma[\\tau_W^n]$ with $\\tau_W=\\operatorname{Tr}Q/M$. Equation (54) concerns the separate observable $M^{-1}\\mathbb{E}_\\gamma[\\operatorname{Tr}(Q^n)]$.",
+          "title": "Novaes’s strong-absorption Wigner time-delay moments (Eq. 55)",
+          "value": "The expansion determines the first three strong-absorption coefficients of every Wigner time-delay raw moment, including the finite-channel contribution at the third order for n ≥ 2."
+        },
+        "zh": {
+          "statement": "考虑具有 $M$ 个理想耦合散射通道、时间反演对称性破缺的混沌腔。以平均驻留时间为单位，记吸收时延矩阵为 $Q(\\gamma)$，吸收强度为 $\\gamma=\\tau_d/\\tau_a$。对任意正整数 $M,n$，证明或否证当 $\\gamma\\to+\\infty$ 时的下列展开式。\n\n$$\nM^{-n}\\,\\mathbb{E}_\\gamma[(\\operatorname{Tr}Q(\\gamma))^n]\n=\\frac{1}{\\gamma^n}-\\frac{n}{\\gamma^{n+1}}\n+\\frac{n\\bigl[(n+1)M^2+(n-1)\\bigr]}{2M^2\\gamma^{n+2}}\n+O(\\gamma^{-n-3}).\n$$\n\n左端是维格纳时延 $\\tau_W=\\operatorname{Tr}Q/M$ 的矩 $\\mathbb{E}_\\gamma[\\tau_W^n]$。式 (54) 讨论另一观测量，即矩阵幂的迹的归一化期望 $M^{-1}\\mathbb{E}_\\gamma[\\operatorname{Tr}(Q^n)]$。",
+          "title": "Novaes 强吸收下的维格纳时延矩猜想（式 55）",
+          "value": "这一展开式确定了强吸收下各阶维格纳时延原点矩的前三项系数，并给出矩阶数 n ≥ 2 时第三项中的有限通道贡献。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marcel Novaes"
+        ],
+        "locator": "arXiv:2305.18235v1, §5, printed and PDF p. 7, Eq. (55), ending “for every positive integer n”.",
+        "path": "README.md",
+        "prior_credit": "Marcel Novaes posed Eq. (55) and supplied the first- and second-moment checks in Eqs. (9) and (53). Aurélien Grabsch supplied the finite-channel model law. The TrureTuring team proved Eq. (55) in this law for all positive M and n at the cited revision.",
+        "revision": "ec9613072b796e5271a7ec9dd9f889259e0d561d",
+        "sha256": "4cf5dd0057d526d5f39a822bc4fa75dd4d68a953bce4eeb52d35054e8dc62877"
+      },
+      "state": "preparing",
+      "target_digest": "d5486f3cea8bbcff900555684a71f21289ea6b99b84dd32316c8ba39f3dcf223"
+    }
+  }
 }
